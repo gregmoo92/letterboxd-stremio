@@ -1,0 +1,19 @@
+{
+  "name": "letterboxd-stremio-addon",
+  "version": "4.0.0",
+  "description": "Letterboxd listelerini Stremio'da göster",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "puppeteer": "^22.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  },
+  "engines": { "node": ">=18.0.0" }
+}
