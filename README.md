@@ -2,8 +2,6 @@
 
 A Stremio addon that brings your favorite Letterboxd lists directly into Stremio. The most recently added film always appears first.
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template/letterboxd-stremio)
-
 ---
 
 ## ✨ Features
@@ -61,7 +59,7 @@ If you prefer to run it on your own machine:
 
 ```bash
 # Clone the repo
-git clone https://github.com/sinefilus/letterboxd-stremio.git
+git clone https://github.com/fxqd/letterboxd-stremio.git
 cd letterboxd-stremio
 
 # Install dependencies (includes Puppeteer/Chrome — may take a few minutes)
@@ -135,7 +133,17 @@ A: Railway's free tier includes 500 hours/month which is more than enough for pe
 
 ## 📄 License
 
-MIT — free to use, modify, and distribute.
+MIT License
+
+Copyright (c) 2025
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+> **Disclaimer:** The code provided here was created to test whether these two platforms (Stremio and Letterboxd) are connected. To avoid any issues related to licensing or copyright, we recommend that you test this code within the legal framework and then remove it.
 
 ---
 
