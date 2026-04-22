@@ -75,12 +75,12 @@ function parseListPage(html) {
 
   // Letterboxd şu an data-item-slug ve data-item-name kullanıyor
   // Örnek: data-item-name="Wuthering Heights (2026)" data-item-slug="wuthering-heights-2026" data-film-id="1196911"
-  const re = /data-item-name="([^"]+)"[^>]*data-item-slug="([^"]+)"[^>]*data-film-id="([^"]+)"/g;
+  const re = /data-item-name="([^"]+)"[^>]*data-item-slug="([^"]+)"/g;
   let m;
   while ((m = re.exec(html)) !== null) {
     const rawName = m[1];
     const slug    = m[2];
-    const filmId  = m[3];
+    const filmId  = null;
 
     // İsim ve yılı ayır: "Wuthering Heights (2026)" → name: "Wuthering Heights", year: 2026
     const yearMatch = rawName.match(/\((\d{4})\)$/);
