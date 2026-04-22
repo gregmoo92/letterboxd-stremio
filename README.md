@@ -1,13 +1,14 @@
-# 🎬 Letterboxd Lists for Stremio
+# 🎬 Letterboxd + TMDB for Stremio
 
-A Stremio addon that brings your favorite Letterboxd lists directly into Stremio. The most recently added film always appears first.
+A Stremio addon that brings your favorite Letterboxd lists and TMDB catalogs directly into Stremio. The most recently added film always appears first in Letterboxd lists.
 
 ---
 
 ## ✨ Features
 
 - 📋 Add multiple Letterboxd lists as Stremio catalogs
-- 🔝 Most recently added films appear first
+- 🔝 Most recently added films appear first in Letterboxd lists
+- 🎥 TMDB discovery catalogs: Popular, Trending, Top Rated, Now Playing
 - 🖼️ Full posters, ratings, cast, and descriptions via TMDB
 - 🔄 Auto-refresh at configurable intervals (30 min → 12 hours)
 - 📺 Works on Stremio desktop app and web.stremio.com
@@ -32,10 +33,11 @@ Click **Fork** at the top right of this page.
 
 ### Step 3 — Configure the addon
 1. Open your Railway URL in a browser
-2. Add your Letterboxd list URLs
-3. Add your TMDB API key (free — see below)
-4. Choose a refresh interval
-5. Click **Generate Install Link**
+2. Select which TMDB catalogs you want (Popular, Trending, Top Rated, Now Playing)
+3. Add your Letterboxd list URLs (optional)
+4. Add your TMDB API key (free — see below)
+5. Choose a refresh interval
+6. Click **Generate Install Link**
 
 ### Step 4 — Install in Stremio
 - **Desktop app:** Click "Open in Stremio" button
@@ -43,9 +45,24 @@ Click **Fork** at the top right of this page.
 
 ---
 
+## 🎥 TMDB Catalogs
+
+When a TMDB API key is provided, the following discovery catalogs are available:
+
+| Catalog | Description |
+|---------|-------------|
+| **Popular Movies** | Most popular movies right now |
+| **Trending This Week** | Movies trending this week |
+| **Top Rated** | All-time highest rated movies |
+| **Now Playing** | Currently in theaters |
+
+TMDB catalogs appear at the top of your Stremio library, followed by your Letterboxd lists.
+
+---
+
 ## 🔑 TMDB API Key (Free)
 
-Required for posters, ratings, and movie details.
+Required for posters, ratings, and TMDB catalogs.
 
 1. Create a free account at [themoviedb.org](https://www.themoviedb.org)
 2. Go to **Settings → API → Create → Developer**
@@ -73,7 +90,7 @@ Open `http://localhost:7000` in your browser to configure.
 
 ---
 
-## 📋 Supported List URL Formats
+## 📋 Supported Letterboxd List URL Formats
 
 Any public Letterboxd list works:
 
@@ -94,20 +111,21 @@ https://letterboxd.com/yourname/list/my-watchlist/
 
 ## ⚙️ How It Works
 
-1. **Scraping** — Puppeteer (headless Chrome) opens each Letterboxd list page and extracts film data, bypassing Cloudflare protection
-2. **Enrichment** — Film metadata (posters, ratings, cast, trailers) is fetched from TMDB in the background
-3. **Caching** — Results are cached in memory; lists refresh automatically at your chosen interval
-4. **Stremio protocol** — The addon serves standard Stremio catalog and meta endpoints
+1. **TMDB Catalogs** — Fetched directly from TMDB API, no scraping needed
+2. **Letterboxd Scraping** — Puppeteer (headless Chrome) opens each list page and extracts film data, bypassing Cloudflare protection
+3. **Enrichment** — Film metadata (posters, ratings, cast, trailers) is fetched from TMDB in the background
+4. **Caching** — Results are cached in memory; lists refresh automatically at your chosen interval
+5. **Stremio protocol** — The addon serves standard Stremio catalog and meta endpoints
 
-The first load may take 20-30 seconds while the list is scraped. Subsequent loads are instant from cache.
+The first load of a Letterboxd list may take 20-30 seconds while the list is scraped. Subsequent loads are instant from cache. TMDB catalogs load much faster.
 
 ---
 
 ## 🛠️ Tech Stack
 
 - **Node.js** + **Express** — addon server
-- **Puppeteer** — headless Chrome for Cloudflare bypass
-- **TMDB API** — movie metadata and posters
+- **Puppeteer** — headless Chrome for Cloudflare bypass (Letterboxd)
+- **TMDB API** — movie metadata, posters, and discovery catalogs
 - **Railway** — deployment platform
 
 ---
@@ -121,7 +139,7 @@ A: No. Only public lists are accessible.
 A: As many as you want. Each list becomes a separate catalog in Stremio.
 
 **Q: Will posters show up immediately?**  
-A: Film titles appear instantly on first load. Posters load in the background and appear within 1-2 minutes. Stremio refreshes the catalog automatically.
+A: TMDB catalog posters appear instantly. Letterboxd list posters load in the background within 1-2 minutes.
 
 **Q: Is this affiliated with Letterboxd or TMDB?**  
 A: No. This is an unofficial community addon. Film data is sourced from TMDB.

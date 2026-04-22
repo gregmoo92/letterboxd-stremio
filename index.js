@@ -294,7 +294,7 @@ function buildManifest(config) {
     logo:        'https://a.ltrbxd.com/logos/letterboxd-mac-icon.png',
     resources:   ['catalog', 'meta'],
     types:       ['movie'],
-    catalogs:    [...lbdCatalogs, ...tmdbCatalogs],
+    catalogs:    [...tmdbCatalogs, ...lbdCatalogs],
     behaviorHints: { adult: false, configurable: true },
   };
 }
@@ -431,7 +431,7 @@ app.get('/debug/html', async (req, res) => {
 // ── HTML Pages ────────────────────────────────────────────────────────────────
 
 function getConfigPage() {
-  return `<!DOCTYPE html><html lang="tr"><head>
+  return `<!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Letterboxd + TMDB -> Stremio</title>
 <style>
@@ -464,24 +464,12 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:1.5rem}
 </style></head><body>
 <div class="wrap">
   <h1>Letterboxd + TMDB</h1>
-  <p class="sub">Stremio icin film kataloglari</p>
+  <p class="sub">Movie catalogs for Stremio</p>
   <form method="POST" action="/configure">
 
     <div class="card">
-      <div class="card-label">Letterboxd Listeleri</div>
-      <div id="lists">
-        <div class="row">
-          <input name="lists" placeholder="https://letterboxd.com/kullanici/list/liste-adi/">
-          <input name="name_0" placeholder="Katalog adi (opsiyonel)">
-          <button type="button" class="btn-rm" onclick="rm(this)">x</button>
-        </div>
-      </div>
-      <button type="button" class="btn-add" onclick="add()">+ Liste ekle</button>
-    </div>
-
-    <div class="card">
-      <div class="card-label">TMDB Kataloglari</div>
-      <p style="font-size:.82rem;color:var(--muted);margin-bottom:.75rem">TMDB key girilmisse asagidaki kataloglar otomatik aktif olur.</p>
+      <div class="card-label">TMDB Catalogs</div>
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:.75rem">Select catalogs to add. Requires a TMDB API key.</p>
       <div class="tmdb-grid">
         <label class="tmdb-opt">
           <input type="checkbox" name="tmdbCatalogs" value="tmdb_popular" checked>
@@ -503,31 +491,43 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:1.5rem}
     </div>
 
     <div class="card">
-      <div class="card-label">Ayarlar</div>
+      <div class="card-label">Letterboxd Lists</div>
+      <div id="lists">
+        <div class="row">
+          <input name="lists" placeholder="https://letterboxd.com/username/list/list-name/">
+          <input name="name_0" placeholder="Catalog name (optional)">
+          <button type="button" class="btn-rm" onclick="rm(this)">x</button>
+        </div>
+      </div>
+      <button type="button" class="btn-add" onclick="add()">+ Add list</button>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Settings</div>
       <div style="margin-bottom:1rem">
-        <label>TMDB API Key <span style="color:#ff9800;font-size:.8em">(poster ve TMDB kataloglari icin gerekli)</span></label>
-        <input name="tmdbKey" placeholder="Kisa hex key - themoviedb.org Settings > API > API Key (v3 auth)">
-        <div class="hint">Ucretsiz: <a href="https://www.themoviedb.org/settings/api" target="_blank">themoviedb.org/settings/api</a></div>
+        <label>TMDB API Key <span style="color:#ff9800;font-size:.8em">(required for posters and TMDB catalogs)</span></label>
+        <input name="tmdbKey" placeholder="Short hex key — themoviedb.org > Settings > API > API Key (v3 auth)">
+        <div class="hint">Free at: <a href="https://www.themoviedb.org/settings/api" target="_blank">themoviedb.org/settings/api</a></div>
       </div>
       <hr>
       <div>
-        <label>Yenileme araligi</label>
+        <label>Refresh interval</label>
         <select name="refreshInterval">
-          <option value="30">30 dakika</option>
-          <option value="60" selected>1 saat</option>
-          <option value="180">3 saat</option>
-          <option value="720">12 saat</option>
+          <option value="30">Every 30 minutes</option>
+          <option value="60" selected>Every hour</option>
+          <option value="180">Every 3 hours</option>
+          <option value="720">Every 12 hours</option>
         </select>
       </div>
     </div>
 
-    <button type="submit" class="btn-go">Kurulum Linki Olustur</button>
+    <button type="submit" class="btn-go">Generate Install Link &rarr;</button>
   </form>
-  <footer>Letterboxd veya TMDB ile resmi iliskisi yoktur</footer>
+  <footer>Not affiliated with Letterboxd Limited or The Movie Database (TMDB).</footer>
 </div>
 <script>
 let n=1;
-function add(){const d=document.createElement('div');d.className='row';d.innerHTML=\`<input name="lists" placeholder="https://letterboxd.com/..."><input name="name_\${n}" placeholder="Katalog adi"><button type="button" class="btn-rm" onclick="rm(this)">x</button>\`;document.getElementById('lists').appendChild(d);n++;}
+function add(){const d=document.createElement('div');d.className='row';d.innerHTML=\`<input name="lists" placeholder="https://letterboxd.com/username/list/list-name/"><input name="name_\${n}" placeholder="Catalog name"><button type="button" class="btn-rm" onclick="rm(this)">x</button>\`;document.getElementById('lists').appendChild(d);n++;}
 function rm(b){const rows=document.querySelectorAll('.row');if(rows.length>1)b.closest('.row').remove();}
 </script>
 </body></html>`;
@@ -562,35 +562,35 @@ a.back{display:block;text-align:center;color:var(--muted);font-size:.85rem;margi
 <div class="wrap">
   <div class="tick">OK</div>
   <h1>Hazir!</h1>
-  <p class="sub">Stremio'ya kur:</p>
+  <p class="sub">Install in Stremio:</p>
   <div class="card">
-    <div class="card-label">Stremio Uygulamasi</div>
-    <a href="${stremioUrl}" class="btn-big">Stremio'da Ac & Kur</a>
+    <div class="card-label">Stremio App</div>
+    <a href="${stremioUrl}" class="btn-big">Open in Stremio</a>
   </div>
   <div class="card">
-    <div class="card-label">Stremio Web / Manuel</div>
-    <div class="step"><div class="step-n">1</div><div>web.stremio.com Addons Community Addons</div></div>
-    <div class="step"><div class="step-n">2</div><div>"Add addon" URL yapistir</div></div>
+    <div class="card-label">Stremio Web / Manual</div>
+    <div class="step"><div class="step-n">1</div><div>web.stremio.com → Addons → Community Addons</div></div>
+    <div class="step"><div class="step-n">2</div><div>"Add addon" → paste URL</div></div>
     <div class="urlbox">
       <span class="urltext" id="mu">${manifestUrl}</span>
-      <button class="btn-copy" onclick="copy()">Kopyala</button>
+      <button class="btn-copy" onclick="copy()">Copy</button>
     </div>
   </div>
   ${lists.length > 0 ? `<div class="card">
-    <div class="card-label">Letterboxd Listeleri (${lists.length})</div>
+    <div class="card-label">Letterboxd Lists (${lists.length})</div>
     <ul style="list-style:none">
       ${lists.map(l => `<li><span>${l.name}</span> - ${l.url}</li>`).join('')}
     </ul>
   </div>` : ''}
   ${tmdbCatalogs.length > 0 ? `<div class="card">
-    <div class="card-label">TMDB Kataloglari (${tmdbCatalogs.length})</div>
+    <div class="card-label">TMDB Catalogs (${tmdbCatalogs.length})</div>
     <ul style="list-style:none">
       ${tmdbCatalogs.map(id => `<li><span>${TMDB_CATALOGS[id]?.name || id}</span></li>`).join('')}
     </ul>
   </div>` : ''}
-  <a href="/" class="back">Tekrar yapilandir</a>
+  <a href="/" class="back">← Configure again</a>
 </div>
-<script>function copy(){navigator.clipboard.writeText(document.getElementById('mu').textContent).then(()=>{const b=document.querySelector('.btn-copy');b.textContent='Kopyalandi!';b.style.background='var(--green)';b.style.color='#000';setTimeout(()=>{b.textContent='Kopyala';b.style.background='';b.style.color='';},2000);});}</script>
+<script>function copy(){navigator.clipboard.writeText(document.getElementById('mu').textContent).then(()=>{const b=document.querySelector('.btn-copy');b.textContent='Copied!';b.style.background='var(--green)';b.style.color='#000';setTimeout(()=>{b.textContent='Kopyala';b.style.background='';b.style.color='';},2000);});}</script>
 </body></html>`;
 }
 
