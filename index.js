@@ -138,6 +138,14 @@ async function tmdbSearch(title, year, apiKey) {
   return year ? results.find(r => r.release_date?.startsWith(String(year))) || results[0] : results[0];
 }
 
+async function letterboxdScrapeImdbId(slug) {
+  const url = `https://letterboxd.com/film/${slug}/`;
+  console.log(`[Letterboxd] Scraping IMDB ID for slug: ${slug}`);
+  const html = await fetchPage(url, 15000);
+  const m = html.match(/imdb\.com\/title\/(tt\d+)/);
+  return m ? m[1] : null;
+}
+
 async function tmdbGetDetails(tmdbId, apiKey) {
   const [d, ext] = await Promise.all([
     tmdbFetch(`/movie/${tmdbId}?append_to_response=credits,videos`, apiKey),
@@ -166,11 +174,26 @@ async function tmdbGetDetails(tmdbId, apiKey) {
 async function enrichFilm(film, apiKey) {
   if (!apiKey) return film;
   try {
-    const result = await tmdbSearch(film.name, film.year, apiKey);
-    if (!result) return film;
-    const details = await tmdbGetDetails(result.id, apiKey);
-    console.log(`[TMDB] OK ${details.name} -> ${details.id} poster=${!!details.poster}`);
-    return { ...details, slug: film.slug };
+    // Try with year first, then without year if no match
+    let result = await tmdbSearch(film.name, film.year, apiKey);
+    if (!result && film.year) {
+      console.log(`[TMDB] "${film.name}" year=${film.year} failed, retrying without year`);
+      result = await tmdbSearch(film.name, null, apiKey);
+    }
+    if (result) {
+      const details = await tmdbGetDetails(result.id, apiKey);
+      console.log(`[TMDB] OK ${details.name} -> ${details.id} poster=${!!details.poster}`);
+      return { ...details, slug: film.slug };
+    }
+    // TMDB gave nothing — scrape IMDB ID directly from Letterboxd film page
+    console.log(`[TMDB] "${film.name}" not found, scraping Letterboxd for IMDB ID...`);
+    const imdbId = await letterboxdScrapeImdbId(film.slug);
+    if (imdbId) {
+      console.log(`[Letterboxd] Got IMDB ID ${imdbId} for "${film.name}"`);
+      return { ...film, id: imdbId, imdbId };
+    }
+    console.warn(`[Enrich] "${film.name}" — no TMDB match, no IMDB ID found`);
+    return film;
   } catch (e) {
     if (e.message === 'TMDB_AUTH_FAILED') throw e;
     console.warn(`[TMDB] "${film.name}" basarisiz: ${e.message}`);
